@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Parabola - Simulasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Simulasi Gerak Parabola</h1>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel">
+      <h2>Kontrol</h2>
+      <div class="game-stats">
+  <h3>Level & Poin</h3>
+  <div>Level: <span id="levelTxt">1</span></div>
+  <div>Poin: <span id="pointsTxt">0</span></div>
+</div>
+
+
+      <label>Kecepatan awal (m/s)
+        <input id="speed" type="range" min="1" max="100" value="30" />
+        <span id="speedTxt">30</span>
+      </label>
+
+      <label>Sudut (°)
+        <input id="angle" type="range" min="0" max="90" value="40" />
+        <span id="angleTxt">40</span>
+      </label>
+
+      <label>Massa (kg)
+        <input id="mass" type="range" min="0.1" max="20" step="0.1" value="1" />
+        <span id="massTxt">1.0</span>
+      </label>
+
+      <label>Diameter (m)
+        <input id="diam" type="range" min="0.05" max="1.0" step="0.01" value="0.15" />
+        <span id="diamTxt">0.15</span>
+      </label>
+
+      <label>Hambatan udara
+        <input id="drag" type="range" min="0" max="2" step="0.01" value="0.2" />
+        <span id="dragTxt">0.20</span>
+      </label>
+
+      <label>Gravitasi (m/s²)
+        <input id="gravity" type="range" min="0.1" max="30" step="0.1" value="9.81" />
+        <span id="gravTxt">9.81</span>
+      </label>
+
+      <label>Target jarak (m)
+        <input id="targetDist" type="range" min="5" max="300" step="1" value="120" />
+        <span id="targetTxt">120</span>
+      </label>
+
+      <label>Mode animasi
+        <select id="mode">
+          <option value="1">Normal</option>
+          <option value="0.25">Lambat</option>
+        </select>
+      </label>
+
+      <div class="buttons">
+        <button id="shoot">Tembak</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <section class="results" id="resultsBox" aria-live="polite">
+        <h3>Hasil (setelah mendarat)</h3>
+        <div>Waktu terbang: <span id="tOut">-</span> s</div>
+        <div>Jarak (range): <span id="rOut">-</span> m</div>
+        <div>Tinggi maks: <span id="hOut">-</span> m</div>
+        <div>Berat (W = mg): <span id="wOut">-</span> N</div>
+        <div>Status: <b id="hitStatus">-</b></div>
+      </section>
+    </aside>
+
+    <section class="field">
+      <canvas id="canvas"></canvas>
+      <div class="note">Skala otomatis. Target digambar di kanan; peluru melambung dari kiri bawah.</div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Simulasi Gerak Parabola</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
